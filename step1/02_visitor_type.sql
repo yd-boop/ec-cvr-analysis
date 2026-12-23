@@ -12,7 +12,7 @@ WITH agg AS (
       WHEN visitNumber = 1 THEN 'new'
       WHEN visitNumber >= 2 THEN 'repeat'
     END AS visitor_type,
-    COUNT(DISTINCT visitId) AS sessions,
+    COUNT(DISTINCT CONCAT(fullVisitorId, '-', CAST(visitId AS STRING))) AS sessions,
     COUNTIF(totals.transactions >= 1) AS purchase_sessions
   FROM `bigquery-public-data.google_analytics_sample.ga_sessions_*`
   WHERE _TABLE_SUFFIX BETWEEN '20160801' AND '20161130'
