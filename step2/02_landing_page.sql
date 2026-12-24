@@ -31,9 +31,8 @@ SELECT
   COUNTIF(browse=1) AS browse_sessions,
   COUNTIF(browse=1 AND view=1) AS view_sessions,
   COUNTIF(browse=1 AND view=1 AND cart=1 AND checkout=1 AND purchase=1) AS funnel_purchase_sessions,
-  ROUND(SAFE_DIVIDE(
-    COUNTIF(browse=1 AND view=1 AND cart=1 AND checkout=1 AND purchase=1),
-    COUNTIF(browse=1 AND view=1)), 4) AS view_to_purchase_rate,
+  ROUND((COUNTIF(browse=1 AND view=1 AND cart=1 AND checkout=1 AND purchase=1) /
+  COUNTIF(browse=1 AND view=1)), 4) AS view_to_purchase_rate,
   COUNTIF(purchase=1) AS all_purchase_sessions
 FROM aggr_table
 WHERE landing_page = '/home'
