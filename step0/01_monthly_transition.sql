@@ -1,3 +1,4 @@
+-- 全体CVRの月次推移
 SELECT
   FORMAT_DATE('%Y-%m', PARSE_DATE('%Y%m%d', date)) AS month,
   COUNT(DISTINCT CONCAT(fullVisitorId, '-', CAST(visitId AS STRING))) AS sessions,
