@@ -30,6 +30,7 @@ SELECT
   period,
   COUNTIF(browse=1) AS browse_sessions,
   COUNTIF(browse=1 AND view=1) AS view_sessions,
+  ROUND((COUNTIF(browse=1 AND view=1) / COUNTIF(browse=1)), 4) AS view_pass_rate,
   COUNTIF(browse=1 AND view=1 AND cart=1 AND checkout=1 AND purchase=1) AS funnel_purchase_sessions,
   ROUND((COUNTIF(browse=1 AND view=1 AND cart=1 AND checkout=1 AND purchase=1) /
   COUNTIF(browse=1 AND view=1)), 4) AS view_to_purchase_rate,
